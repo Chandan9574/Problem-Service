@@ -26,8 +26,7 @@ class ProblemService{
     }
 
     async getAllProblems(){
-        const problems = await this.problemRepository.getProblem(problems);
-        return problems;
+        return this.ProblemRepository.getAllProblems();
     }
 
     async getProblem(problemId){

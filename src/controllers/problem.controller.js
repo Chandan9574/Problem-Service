@@ -33,9 +33,15 @@ function getProblem(req, res, next) {
     }
 }
 
-function getProblems(req, res, next) {
+async function getProblems(req, res, next) {
     try {
-        throw new notImplemented('get Problems');
+        const problems = await problemService.getAllProblems();
+        return res.status(StatusCodes.OK).json({
+            success: true,
+            message: 'Successfully retrieved all problems',
+            error: {},
+            data: problems
+        });
     } catch (error) {
         next(error);
     }

@@ -3,6 +3,10 @@ const NotFoundError = require('../errors/notFound.error');
 const logger = require('../config/logger.config');
 
 class ProblemRepository{
+    async getAllProblems(){
+        return Problem.find({}, '_id title description difficulty');
+    }
+
     async createProblem(problemData){
         try{
             const problem = await Problem.create({
