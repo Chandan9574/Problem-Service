@@ -8,6 +8,8 @@ const NotFoundError = require('./errors/notImplemented.error');
 const errorHandler = require('./utils/errorHandler');
 const connectToDB = require('./config/db.config');
 
+const Problem = require('./models/problem.model');
+
 const app = express();
 
 app.use(bodyParser.json());
@@ -23,8 +25,18 @@ app.get('/ping', (req, res) => {
 
 app.use(errorHandler);
 
-app.listen(PORT, async () => {
-    console.log(`server started at PORT: ${PORT}`);
-    await connectToDB();
-    console.log("Successfully connected to DB");
-});
+async function startServer(){
+    try{
+        await connectToDB();
+        console.log("Successfully connected to DB");
+
+        app.listen(PORT, () => {
+            console.log(`server started at PORT: ${PORT}`);
+        });
+    }catch(error){
+        console.error('Unable to start server:', error);
+        process.exitCode = 1;
+    }
+}
+
+startServer();

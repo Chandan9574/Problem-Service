@@ -1,3 +1,5 @@
+const logger = require('../config/logger.config');
+
 class BaseError extends Error{
     constructor(name, statusCode, description, details){
         super(description);
@@ -6,8 +8,7 @@ class BaseError extends Error{
         this.details = details;
         Error.captureStackTrace(this);
 
-        console.log("Printing stack trace");
-        console.log(this.stack);
+        logger.error(this.stack);
     }
 }
 

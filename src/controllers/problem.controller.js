@@ -1,47 +1,64 @@
-const {StatusCodes} = require('http-status-codes');
+const { StatusCodes } = require('http-status-codes');
 const notImplemented = require('../errors/notImplemented.error');
-const BadRequest = require('../errors/badrequest.error');
+const { ProblemService } = require('../services');
+const { ProblemRepository } = require('../repositories');
 
-function pingProblemController(req, res){
-    return res.json({message: 'Problem Controller is up'});
+// create a problem service object
+const problemService = new ProblemService(new ProblemRepository());
+
+function pingProblemController(req, res) {
+    return res.json({ message: 'Problem Controller is up' });
 }
 
-function addProblem(req, res, next){
-    try{
-        throw new notImplemented('Add Problem');
-    }catch(error){
+async function addProblem(req, res, next) {
+    try {
+        console.log("Incoming req body", req.body);
+        const newProblem = await problemService.createProblem(req.body);
+        return res.status(StatusCodes.CREATED).json({
+            success: true,
+            message: 'Successfully created a new problem',
+            error: {},
+            data: newProblem
+        });
+    } catch (error) {
         next(error);
     }
 }
 
-function getProblem(req, res, next){
-    try{
+function getProblem(req, res, next) {
+    try {
         throw new notImplemented('get Problem');
-    }catch(error){
+    } catch (error) {
         next(error);
     }
 }
 
-function getProblems(req, res, next){
-    try{
+function getProblems(req, res, next) {
+    try {
         throw new notImplemented('get Problems');
-    }catch(error){
+    } catch (error) {
         next(error);
     }
 }
 
-function updateProblem(req, res, next){
-    try{
+function updateProblem(req, res, next) {
+    try {
         throw new notImplemented('Update Problem');
-    }catch(error){
+    } catch (error) {
         next(error);
     }
 }
 
-function deleteProblem(req, res, next){
-    try{
-        throw new notImplemented('Delete Problem');
-    }catch(error){
+async function deleteProblem(req, res, next) {
+    try {
+        const deletedProblem = await problemService.deleteProblem(req.params.id);
+        return res.status(StatusCodes.OK).json({
+            success: true,
+            message: 'Successfully deleted the problem',
+            error: {},
+            data: deletedProblem
+        });
+    } catch (error) {
         next(error);
     }
 }
